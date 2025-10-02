@@ -18,11 +18,6 @@ public class SathishSagaDemo {
         // 2. SAGA Fails at T3 (DS2) -> Triggers C2 and C1
         orchestrator.executeSaga("TXN-102-FAIL_T3");
 
-        // --- SIMULATED CRASH POINT ---
-        // If the orchestrator crashed after logging T1 and T2 success but before T3 failed,
-        // the recovery logic would see the last logged state (T2 success, status RUNNING)
-        // and correctly proceed to COMPENSATING phase.
-
         // 3. SAGA Fails at T2 (DS1) -> Triggers C1
         orchestrator.executeSaga("TXN-103-FAIL_T2");
 
